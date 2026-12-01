@@ -219,19 +219,8 @@
         "JustSummer": "No",
         "Duration": "3 days",
         "ProfessionalSetting": "No",
-        "MoreInformation": "twenty-hour introduction to Artificial Intelligence for high school students. Activities include:"
+        "MoreInformation": "twenty-hour introduction to Artificial Intelligence for high school students. Activities include: AI and emerging technology instruction Creation of a capstone project Mentorship from professionals in your communityApplied ethics to various scenarios Exploring entrepreneurship/career options"
     },
-    {
-        "Link": ""
-    },
-    {
-        "Link": "AI and emerging technology instruction"
-    },
-    {
-        "Link": "Creation of a capstone project"
-    },
-    {
-        "Link": "Mentorship from professionals in your communityApplied ethics to various scenarios Exploring entrepreneurship/career options"
     {
         "Link": "https://www.pittsburghzoo.org/event/green-teens/",
         "Name": "Pittsburgh Zoo's Green Teens",
@@ -281,27 +270,7 @@
         "JustSummer": "Yes",
         "Duration": "7",
         "ProfessionalSetting": "Yes",
-        "MoreInformation": "Zoo Teen Activities include:"
-    },
-    {
-        "Link": ""
-    },
-    {
-        "Link": "Handling and care of Ambassador Animals"
-    },
-    {
-        "Link": "Exhibit Guiding"
-    },
-    {
-        "Link": "Guest education opportunities such as Touch Tables and informal animal presentations"
-    },
-    {
-        "Link": "Assisting with Animal Adventures Zoo Camp"
-    },
-    {
-        "Link": "Educational opportunities such as classes",
-        "Name": " special tours",
-        "In-Person": " and keeper talks.\"\r"
+        "MoreInformation": "Zoo Teen Activities include: Handling and care of Ambassador Animals, Exhibit Guiding, Guest education opportunities such as Touch Tables and informal animal presentations, Assisting with Animal Adventures Zoo Camp, Educational opportunities such as classes, special tours, and keeper talks."
     },
     {
         "Link": "https://kaminsciencecenter.org/join-and-give/volunteer/#teen",
@@ -420,29 +389,7 @@
         "JustSummer": "Yes",
         "Duration": "6",
         "ProfessionalSetting": "No",
-        "MoreInformation": "Underrepresented in science, math, and engineering and live with 30 miles of CMU."
-    },
-    {
-        "Link": "? Low socioeconomic status",
-        "Name": " which may be indicated by eligibility for public assistance programs"
-    },
-    {
-        "Link": "or free/reduced lunch."
-    },
-    {
-        "Link": "? Raised in a home where English was a second language."
-    },
-    {
-        "Link": "? Future first-generation college students (you\ufffdll be the first in your home to obtain a bachelor\ufffds"
-    },
-    {
-        "Link": "degree)."
-    },
-    {
-        "Link": "? Currently attending a high school with historically low rates of admittance to top-tier"
-    },
-    {
-        "Link": "institutions.\"\r"
+        "MoreInformation": "Underrepresented in science, math, and engineering and live with 30 miles of CMU. Low socioeconomic status which may be indicated by eligibility for public assistance programs or free/reduced lunch. Raised in a home where English was a second language. Future first-generation college students (you'll be the first in your home to obtain a bachelor's degree). Currently attending a high school with historically low rates of admittance to top-tier institutions."
     },
     {
         "Link": "https://www.cmu.edu/pre-college/academic-programs/game-academy.html",
@@ -476,27 +423,7 @@
         "JustSummer": "Yes",
         "Duration": "5",
         "ProfessionalSetting": "No",
-        "MoreInformation": "Pre-College students will begin by working through a series of projects to build a basic comprehension of the fundamental principles of architecture. Students iterate ideas through 2D, 3D, digital, and analog techniques, participating in critique as a central component of the studio experience, with a focus on:"
-    },
-    {
-        "Link": ""
-    },
-    {
-        "Link": "\ufffd Building foundational architectural skills",
-        "Name": " literacy",
-        "InPerson": " and confidence"
-    },
-    {
-        "Link": "\ufffd Analytical thinking"
-    },
-    {
-        "Link": "\ufffd Conceptual development"
-    },
-    {
-        "Link": "\ufffd Techniques in representation and spatial articulation"
-    },
-    {
-        "Link": "\r"
+        "MoreInformation": "Pre-College students will begin by working through a series of projects to build a basic comprehension of the fundamental principles of architecture. Students iterate ideas through 2D, 3D, digital, and analog techniques, participating in critique as a central component of the studio experience, with a focus on: Building foundational architectural skills, literacy  and confidence. Analytical thinking. Conceptual development. Techniques in representation and spatial articulation"
     },
     {
         "Link": "https://engineering.pitt.edu/departments/bioengineering/campbioe/",
@@ -530,16 +457,7 @@
         "JustSummer": "Yes",
         "Duration": "4 days",
         "ProfessionalSetting": "No",
-        "MoreInformation": "Serves \"underrepresented students\"; Create a pipeline into CS and IS programs for underrepresented students."
-    },
-    {
-        "Link": "Enrich the community through education and service-learning projects."
-    },
-    {
-        "Link": "Provide academic success skills to support the high school to college transition."
-    },
-    {
-        "Link": "Empower students and parents with tools to gain admission to selective colleges.\"\r"
+        "MoreInformation": "Serves underrepresented students; Create a pipeline into CS and IS programs for underrepresented students. Enrich the community through education and service-learning projects. Provide academic success skills to support the high school to college transition. Empower students and parents with tools to gain admission to selective colleges."
     },
     {
         "Link": "https://www.cmu.edu/mcs/pgss/3-apply/index.html",
@@ -709,17 +627,7 @@
         "JustSummer": "No",
         "Duration": "6",
         "ProfessionalSetting": "No",
-        "MoreInformation": "Complete a publication-ready research paper in just 6 weeks"
-    },
-    {
-        "Link": "through this intensive",
-        "Name": " structured program. You\ufffdll work with"
-    },
-    {
-        "Link": "expert mentors while developing the skills and discipline of a"
-    },
-    {
-        "Link": "real academic researcher.\"\r"
+        "MoreInformation": "Complete a publication-ready research paper in just 6 weeks through this intensive, structured program. You'll work with expert mentors while developing the skills and discipline of a real academic researcher.\"\r"
     },
     {
         "Link": "https://think.mit.edu/",
@@ -791,7 +699,7 @@
     },
     {
         "Link": "https://cty.jhu.edu/cty-experience/online-programming",
-        "Name": "Johns Hopkins Center for Talented Youth\ufffds?online classes",
+        "Name": "Johns Hopkins Center for Talented Youth's Online Classes",
         "InPerson": "No",
         "InPittsburgh": "No",
         "Grade9": "Yes",
