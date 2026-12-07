@@ -29,6 +29,22 @@ if (data[i].PayYou === "1") {
     money.push("No");
 }
 
+let durationText = "None";
+const dur = [];
+    dur.push(data[i].Duration);
+
+if (data[i].Duration == 1) {
+    durationText = data[i].Duration + " week";
+}
+else if (data[i].Duration > 0) {
+    durationText = data[i].Duration + " weeks";
+}
+// else if (indexOf data[i].Duration == 0.5) {
+// else{
+//     durationText= (data[i].Duration);
+// }
+
+
   template.innerHTML += `
   <proghead style="margin-left: 40px;">  <a href="${data[i].Link}" target="_blank" rel="noopener noreferrer">${data[i].Name}</a></proghead>
 <p style="margin-left: 50px;"> <b> In-Person:</b> ${data[i].InPerson} <br>
@@ -38,7 +54,7 @@ if (data[i].PayYou === "1") {
 <b> Paid:</b> ${money.length > 0 ? money.join(', ') : 'None'}  <br>
 <b> Cost:</b> $${data[i].Cost} <br>
 <b> Just summer:</b> ${data[i].JustSummer} <br>
-<b> In-person/Virtual Duration (weeks):</b> ${data[i].Duration}  <br>
+<b> Duration:</b> ${durationText}  <br>
 <b> Professional Setting:</b> ${data[i].ProfessionalSetting} <br>
 <b> More Information:</b> ${data[i].MoreInformation} 
     </p>      
