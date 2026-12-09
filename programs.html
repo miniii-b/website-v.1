@@ -17,25 +17,47 @@
 <script src='header.js'> </script>
                 
 <!-- create a pop-up. help plssss-->
-  <div class="popup">
+  <!-- <div class="popup">
     <span class="popuptext">This is a bad pop-up!</span>
-  </div>
+  </div> -->
+
 <section id="programs">
+  <div class="program-filter">
+    <select id="grade-filter" name="grade">
+      <option value="">All Grades</option>
+      <option value="9">Grade 9</option>
+      <option value="10">Grade 10</option>
+      <option value="11">Grade 11</option>
+      <option value="12">Grade 12</option>
+    </select>
+
+    <select id="appfee-filter" name="appfee">
+      <option value="">All Application Fees</option>
+      <option value="freefee">Free</option>
+      <option value="realfee">Cost to Apply</option>
+    </select>
+
+    <select id="cost-filter" name="cost">
+      <option value="">All Attendance Costs</option>
+      <option value="freecost">Free</option>
+      <option value="realcost">Cost to Attend</option>
+    </select>
+
+    <select id="location-filter" name="location">
+      <option value="">All Locations</option>
+      <option value="local">Pittsburgh</option>
+      <option value="national">National</option>
+    </select>
+
+    <select id="virtual-filter" name="virtual">
+      <option value="">Virtual and In-Person</option>
+      <option value="virtual">Virtual</option>
+      <option value="inperson">In-Person</option>
+    </select>
+  </div>
   <script type="module" src="program_process.js"></script> 
 </section>
 
-<script src="filters.js"></script>
-
-<!-- <div class="dropdown">
-<button> Grades </button>
-<div class="dropcontent">
-  <a href="">9</a>
-  <a href="">10</a>
-  <a href="">11</a>
-  <a href="">12</a>
-  </div>
-  </div>
-</section> -->
 
 <script src='footer.js' defer></script>
     <script src="script.js"></script>
