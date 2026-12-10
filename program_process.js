@@ -1,9 +1,49 @@
 import programs from './programs.json' with { type: 'json' };
 const data = programs;
 
-document.addEventListener('DOMContentLoaded', () => {
+// 1. Select the HTML element
+const button = document.querySelector("#myButton");
+const gradeselect = document.getElementById('grade-filter');
+
+const feeselect = document.getElementById('appfee-filter');
+const costselect = document.getElementById('cost-filter');
+const locselect = document.getElementById('location-filter');
+const virtualselect = document.getElementById('virtual-filter');
+
+
+
+gradeselect.addEventListener('change', (event) => {
+  const selectedGrade = event.target.value;
+//   console.log('Selected grade:', selectedGrade);
+});
+
+feeselect.addEventListener('change', (event) => {
+  const selectedFee = event.target.value;
+//   console.log('Selected fee:', selectedFee);
+
+});
+
+costselect.addEventListener('change', (event) => {
+  const selectedCost = event.target.value;
+//   console.log('Selected cost:', selectedCost);
+
+});
+
+locselect.addEventListener('change', (event) => {
+  const selectedLocation = event.target.value;
+//   console.log('Selected location:', selectedLocation);
+});
+
+
+virtualselect.addEventListener('change', (event) => {
+  const selectedVirtual = event.target.value;
+//   console.log('Selected virtual:', selectedVirtual);
+});
+
+
 const template = document.createElement('template');
-template.innerHTML = "";
+template.innerHTML = "<div id='programs-container'>";
+
 
 for (let i = 0; i < data.length; i++) {
     const grades = [];
@@ -45,6 +85,7 @@ else if (data[i].Duration > 0) {
 // }
 
 
+
   template.innerHTML += `
   <proghead style="margin-left: 40px;">  <a href="${data[i].Link}" target="_blank" rel="noopener noreferrer">${data[i].Name}</a></proghead>
 <p style="margin-left: 50px;"> <b> In-Person:</b> ${data[i].InPerson} <br>
@@ -61,6 +102,24 @@ else if (data[i].Duration > 0) {
   
     `;
 }
-
+template.innerHTML += "</div>";
+const programsContainer = document.getElementById('programs-container');
+document.addEventListener('DOMContentLoaded', () => {
     document.body.appendChild(template.content);
+});
+
+// 2. Attach the listener
+button.addEventListener("click", (event) => {
+console.log("Button clicked!", event.target);
+const newtemplate = document.createElement('newtemplate');
+newtemplate.textContent = "hello world";
+
+newtemplate.innerHTML = "updated content here";
+const oldProgramsContainer = document.getElementById('programs-container');
+
+//   console.log("Button clicked!", event.target);
+// const child = document.getElementById('programs-container');
+// const newChild = document.createElement('div');
+document.body.replaceChild(newtemplate, template.content);
+
 });
