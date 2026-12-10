@@ -41,8 +41,8 @@ virtualselect.addEventListener('change', (event) => {
 });
 
 
-const template = document.createElement('template');
-template.innerHTML = "<div id='programs-container'>";
+const programsContainer = document.createElement('div');
+programsContainer.id = 'programs-container';
 
 
 for (let i = 0; i < data.length; i++) {
@@ -86,7 +86,7 @@ else if (data[i].Duration > 0) {
 
 
 
-  template.innerHTML += `
+  programsContainer.innerHTML += `
   <proghead style="margin-left: 40px;">  <a href="${data[i].Link}" target="_blank" rel="noopener noreferrer">${data[i].Name}</a></proghead>
 <p style="margin-left: 50px;"> <b> In-Person:</b> ${data[i].InPerson} <br>
 <b> In Pittsburgh:</b> ${data[i].InPittsburgh} <br>
@@ -102,24 +102,21 @@ else if (data[i].Duration > 0) {
   
     `;
 }
-template.innerHTML += "</div>";
-const programsContainer = document.getElementById('programs-container');
 document.addEventListener('DOMContentLoaded', () => {
-    document.body.appendChild(template.content);
+    document.body.appendChild(programsContainer);
 });
 
 // 2. Attach the listener
 button.addEventListener("click", (event) => {
 console.log("Button clicked!", event.target);
-const newtemplate = document.createElement('newtemplate');
-newtemplate.textContent = "hello world";
-
-newtemplate.innerHTML = "updated content here";
 const oldProgramsContainer = document.getElementById('programs-container');
 
-//   console.log("Button clicked!", event.target);
-// const child = document.getElementById('programs-container');
-// const newChild = document.createElement('div');
-document.body.replaceChild(newtemplate, template.content);
 
+1
+const newContainer = document.createElement('div');
+newContainer.id = 'programs-container';
+newContainer.innerHTML = "hello world";
+ if (oldProgramsContainer) {
+    oldProgramsContainer.replaceWith(newContainer);
+  }
 });

@@ -1,6 +1,6 @@
 const template = document.createElement('template');
-template.innerHTML = `
-      <header class="site-header">
+template.innerHTML = `    
+<header class="site-header">
       <nav class="nav container">
         <div class="brand">
           <a href="index.html">
