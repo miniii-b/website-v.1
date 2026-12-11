@@ -115,7 +115,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Applying the filters when the button is clicked
 button.addEventListener("click", (event) => {
-console.log("Button clicked!", event.target);
+// console.log("Button clicked!", event.target);
 const oldProgramsContainer = document.getElementById('programs-container');
 const newContainer = document.createElement('div');
 newContainer.id = 'programs-container';

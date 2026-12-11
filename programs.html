@@ -23,6 +23,18 @@
 
 <section id="programs">
   <div class="program-filter">
+    <select id="virtual-filter" name="virtual">
+      <option value="">Virtual and In-Person</option>
+      <option value="virtual">Virtual</option>
+      <option value="inperson">In-Person</option>
+    </select>
+
+    <select id="location-filter" name="location">
+      <option value="">All Locations</option>
+      <option value="local">Pittsburgh</option>
+      <option value="national">National</option>
+    </select>
+
     <select id="grade-filter" name="grade">
       <option value="">All Grades</option>
       <option value="9">Grade 9</option>
@@ -43,22 +55,15 @@
       <option value="realcost">Cost to Attend</option>
     </select>
 
-    <select id="location-filter" name="location">
-      <option value="">All Locations</option>
-      <option value="local">Pittsburgh</option>
-      <option value="national">National</option>
-    </select>
-
-    <select id="virtual-filter" name="virtual">
-      <option value="">Virtual and In-Person</option>
-      <option value="virtual">Virtual</option>
-      <option value="inperson">In-Person</option>
-    </select>
+    <button id="myButton" class="button button-small">
+      Apply Filters
+</button> 
   </div>
+
   <script type="module" src="program_process.js"></script> 
 </section>
 
-<button id="myButton">Apply Filters</button>
+
 
 
 <script src='footer.js' defer></script>
