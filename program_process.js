@@ -1,6 +1,7 @@
 import programs from './programs.json' with { type: 'json' };
 const data = programs;
 
+
 // 1. Select the HTML element
 const button = document.querySelector("#myButton");
 const gradeselect = document.getElementById('grade-filter');
@@ -13,6 +14,7 @@ const selectedFee = feeselect.value;
 const selectedCost = costselect.value;
 const selectedlocation = locselect.value;
 const selectedVirtual = virtualselect.value;
+
 
 
 //Added event listeners for the dropdowns to capture the selected values
@@ -52,7 +54,13 @@ programsContainer.id = 'programs-container';
 
 
 for (let i = 0; i < data.length; i++) {
-    const grades = [];
+const grades = [];
+const money = [];
+const dur = [];
+let durationText = "None";
+
+
+    
 if (data[i].Grade9 === "Yes") {
     grades.push(9);
 }
@@ -66,7 +74,7 @@ if (data[i].Grade12 === "Yes") {
     grades.push(12);
 }
 
-const money = [];
+
 if (data[i].PayYou === "1") {
     money.push("Yes");
 } else if (data[i].PayYou === "2") {
@@ -75,8 +83,7 @@ if (data[i].PayYou === "1") {
     money.push("No");
 }
 
-let durationText = "None";
-const dur = [];
+
     dur.push(data[i].Duration);
 
 if (data[i].Duration == 1) {
@@ -123,34 +130,34 @@ newContainer.innerHTML = "";
 
 
 
+const repI = new Set(data.keys());
+
 //Program filter logic
 for (let i = 0; i < data.length; i++) {
 
-// //Virtual filter
-// if (selectedVirtual == "All") {
-//     newContainer.innerHTML += `<b> In-Person:</b> ${data[i].InPerson} <br>`;
-// }
-// else if (selectedVirtual == "Yes" && data[i].InPerson == "Yes" || selectedVirtual == "Yes" && data[i].InPerson == "Yes and No") {
-//     newContainer.innerHTML += `<b> In-Person:</b> ${data[i].InPerson} <br>`;
-// }
-// else if (selectedVirtual == "No" && data[i].InPerson == "No"|| selectedVirtual == "No" && data[i].InPerson == "Yes and No") {
-//     newContainer.innerHTML += `<b> In-Person:</b> ${data[i].InPerson} <br>`;
-// }
+//Virtual filter
+if (selectedVirtual == "inperson" && data[i].InPerson == ("Yes" ||"Yes and No")) {
+   repI.delete(i);
+   console.log(data[repI].Name)
+}
+else if (selectedVirtual == "virtual" && data[i].InPerson == ("No"|| "Yes and No")) {
+    repI.delete(i);
+}
 
-// //Location filter
-// if(selectedlocation == "All") {
-//     newContainer.innerHTML += `<b> In-Pittsburgh:</b> ${data[i].InPittsburgh} <br>`;
-// }
-// else if (selectedlocation == "Yes" && data[i].InPittsburgh == "Yes") {
-//     newContainer.innerHTML += `<b> In-Pittsburgh:</b> ${data[i].InPittsburgh} <br>`;
-// }
-// else if (selectedlocation == "No" && data[i].InPittsburgh == "No") {
-//     newContainer.innerHTML += `<b> In-Pittsburgh:</b> ${data[i].InPittsburgh} <br>`;
-// }
+  // //Location filter
+  // if(selectedlocation == "default") {
+  //     repI.delete(i);
+  // }
+  // else if (selectedlocation == "local" && data[i].InPittsburgh == "Yes") {
+  //     repI.delete(i);
+  // }
+  // else if (selectedlocation == "national" && data[i].InPittsburgh == "No") {
+  //     repI.delete(i);
+  // }
 
 
 // //Grade filter
-// if (selectedGrade == "All") {
+// if (selectedGrade == "default") {
 //        const grades = [];
 // if (data[i].Grade9 === "Yes") {
 //     grades.push(9);
@@ -180,89 +187,50 @@ for (let i = 0; i < data.length; i++) {
 // }
 
 // //Application Fee filter
-// if (selectedFee == "All") {
+// if (selectedFee == "default") {
 //     newContainer.innerHTML += `<b> Free Application:</b> ${data[i].FreeApplication} <br>`;
 // }
-// else if (selectedFee == "Yes" && data[i].FreeApplication == "Yes") {
+// else if (selectedFee == "freefee" && data[i].FreeApplication == "Yes") {
 //     newContainer.innerHTML += `<b> Free Application:</b> ${data[i].FreeApplication} <br>`;
 // }
-// else if (selectedFee == "No" && data[i].FreeApplication == "No") {
+// else if (selectedFee == "realfee" && data[i].FreeApplication == "No") {
 //     newContainer.innerHTML += `<b> Free Application:</b> ${data[i].FreeApplication} <br>`;
 // }
 
 // //Cost filter
-// if (selectedCost == "All") {
+// if (selectedCost == "default") {
 //     newContainer.innerHTML += `<b> Cost:</b> $${data[i].Cost} <br>`;
 // }
-// else if (selectedCost == "0" && data[i].Cost == 0) {
+// else if (selectedCost == "freecost" && data[i].Cost == 0) {
 //     newContainer.innerHTML += `<b> Cost:</b> $${data[i].Cost} <br>`;
 // }
-// else if (selectedCost == "1" && data[i].Cost > 0) {
+// else if (selectedCost == "realcost" && data[i].Cost > 0) {
 //     newContainer.innerHTML += `<b> Cost:</b> $${data[i].Cost} <br>`;
 // }
-
-
-
-
-    const program = data[i];
-
-    // 1. Check Virtual / In-Person match
-    const matchesVirtual =
-      selectedVirtual === "All" ||
-      (selectedVirtual === "Yes" && (program.InPerson === "Yes" || program.InPerson === "Yes and No")) ||
-      (selectedVirtual === "No" && (program.InPerson === "No" || program.InPerson === "Yes and No"));
-
-    // 2. Check Location match
-    const matchesLocation =
-      selectedlocation === "All" ||
-      (selectedlocation === "Yes" && program.InPittsburgh === "Yes") ||
-      (selectedlocation === "No" && program.InPittsburgh === "No");
-
-    // 3. Check Grade match
-    const matchesGrade =
-      selectedGrade === "All" ||
-      (selectedGrade === "9" && program.Grade9 === "Yes") ||
-      (selectedGrade === "10" && program.Grade10 === "Yes") ||
-      (selectedGrade === "11" && program.Grade11 === "Yes") ||
-      (selectedGrade === "12" && program.Grade12 === "Yes");
-
-    // 4. Check Application Fee match
-    const matchesFee =
-      selectedFee === "All" ||
-      (selectedFee === "Yes" && program.FreeApplication === "Yes") ||
-      (selectedFee === "No" && program.FreeApplication === "No");
-
-    // 5. Check Cost match
-    const matchesCost =
-      selectedCost === "All" ||
-      (selectedCost === "0" && program.Cost == 0) ||
-      (selectedCost === "1" && program.Cost > 0);
-
-    // Only render the program if it passes EVERY filter
-    if (matchesVirtual && matchesLocation && matchesGrade && matchesFee && matchesCost) {
-      // Build the grades list safely for every matching program
-      const grades = [];
-      if (program.Grade9 === "Yes") grades.push(9);
-      if (program.Grade10 === "Yes") grades.push(10);
-      if (program.Grade11 === "Yes") grades.push(11);
-      if (program.Grade12 === "Yes") grades.push(12);
-
-      newContainer.innerHTML += `
-        <div class="program-card">
-          <b>In-Person:</b> ${program.InPerson} <br>
-          <b>In-Pittsburgh:</b> ${program.InPittsburgh} <br>
-          <b>Grades:</b> ${grades.length > 0 ? grades.join(", ") : "None"} <br>
-          <b>Free Application:</b> ${program.FreeApplication} <br>
-          <b>Cost:</b> $${program.Cost} <br><br>
-        </div>
-      `;
-    }
-
 
 
 }
 
 //Printing updated programs 
+for (const i of repI) { 
+  newContainer.innerHTML += `
+<proghead style="margin-left: 40px;">  <a href="${data[i].Link}" target="_blank" rel="noopener noreferrer">${data[i].Name}</a></proghead>
+<p style="margin-left: 50px;"> <b> In-Person:</b> ${data[i].InPerson} <br>
+<b> In Pittsburgh:</b> ${data[i].InPittsburgh} <br>
+<b> Grades:</b> ${grades.length > 0 ? grades.join(', ') : 'None'} <br>
+<b> Free Application:</b> ${data[i].FreeApplication} <br>
+<b> Paid:</b> ${money.length > 0 ? money.join(', ') : 'None'}  <br>
+<b> Cost:</b> $${data[i].Cost} <br>
+<b> Just summer:</b> ${data[i].JustSummer} <br>
+<b> Duration:</b> ${durationText}  <br>
+<b> Professional Setting:</b> ${data[i].ProfessionalSetting} <br>
+<b> More Information:</b> ${data[i].MoreInformation} 
+    </p>      
+  
+    `;
+}
+
+
 
  if (oldProgramsContainer) {
     oldProgramsContainer.replaceWith(newContainer);
